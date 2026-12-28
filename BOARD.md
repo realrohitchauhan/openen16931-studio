@@ -20,7 +20,7 @@ Zero-backend, browser-local EN 16931 e-invoice validator, viewer, and builder/ex
 
 | Ticket | Scope | Owner | Status |
 | :--- | :--- | :--- | :--- |
-| `C1` | Core XML parser + EN 16931 schema/syntax detection for UBL 2.1 / CII | Acc 1 (Rohit) | `PENDING` |
+| `C1` | Core XML parser + EN 16931 schema/syntax detection for UBL 2.1 / CII | Acc 1 (Rohit) | `DONE` (`rohit/c1-xml-parser`) |
 | `C2` | Core EN 16931 business rules & arithmetic/VAT validation engine with clear `[RuleID] — What failed. Expected: X. Fix: Y.` diagnostics | Acc 1 (Rohit) | `PENDING` |
 | `C3` | Export engine: clean human-readable HTML/PDF invoice view, normalized JSON summary, and XML download | Acc 1 (Rohit) | `PENDING` |
 | `C4` | Sample datasets + large-file RAM guard + Web Worker offloading | Acc 1 (Rohit) | `PENDING` |

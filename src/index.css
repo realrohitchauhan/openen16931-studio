@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --color-accent: #0F766E;
+  --color-accent-hover: #0D5E57;
+  --color-border: #E2E8F0;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F8FAFC;
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}

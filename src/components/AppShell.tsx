@@ -36,6 +36,7 @@ export function AppShell({
 }: AppShellProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const tabRefs = useRef<Partial<Record<StudioTab, HTMLButtonElement | null>>>({});
 
   const commands = useMemo<PaletteCommand[]>(() => {
     const navCommands: PaletteCommand[] = [
@@ -86,16 +87,19 @@ export function AppShell({
   }, [onEscape, paletteOpen]);
 
   const handleTabKeyDown = (index: number, key: string) => {
+    let target: (typeof TABS)[number] | undefined;
     if (key === 'ArrowRight') {
-      const next = TABS[(index + 1) % TABS.length];
-      if (next) {
-        onTabChange(next.id);
-      }
+      target = TABS[(index + 1) % TABS.length];
     } else if (key === 'ArrowLeft') {
-      const prev = TABS[(index - 1 + TABS.length) % TABS.length];
-      if (prev) {
-        onTabChange(prev.id);
-      }
+      target = TABS[(index - 1 + TABS.length) % TABS.length];
+    } else if (key === 'Home') {
+      target = TABS[0];
+    } else if (key === 'End') {
+      target = TABS[TABS.length - 1];
+    }
+    if (target) {
+      onTabChange(target.id);
+      tabRefs.current[target.id]?.focus();
     }
   };
 
@@ -162,6 +166,9 @@ export function AppShell({
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
                     id={`tab-${tab.id}`}
                     role="tab"
                     type="button"

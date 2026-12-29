@@ -67,8 +67,11 @@ export function XmlSourceViewer({
     return null;
   }
 
-  const isTruncated = !showAllLines && lines.length > MAX_DIRECT_LINES;
-  const visibleLines = isTruncated ? lines.slice(0, MAX_DIRECT_LINES) : lines;
+  const visibleLimit = showAllLines
+    ? lines.length
+    : Math.max(MAX_DIRECT_LINES, selectedLine !== null ? selectedLine + 200 : 0);
+  const isTruncated = !showAllLines && lines.length > visibleLimit;
+  const visibleLines = isTruncated ? lines.slice(0, visibleLimit) : lines;
 
   const handleCopy = async () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
@@ -215,7 +218,7 @@ export function XmlSourceViewer({
       {isTruncated ? (
         <div className="px-4 py-2 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-2 text-xs text-[#475569]">
           <span>
-            Showing first {MAX_DIRECT_LINES} of {lines.length} lines for browser responsiveness.
+            Showing first {visibleLimit} of {lines.length} lines for browser responsiveness.
           </span>
           <button
             type="button"

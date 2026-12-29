@@ -1,11 +1,16 @@
 # Handoff Log
 
-- **Current ticket & branch:** `U4` on `feat/U4`
+- **Current ticket & branch:** `Q1` on `feat/Q1`
 - **Completed tickets/steps:**
-  - `T0` (#3), `C1` (#4), `C2` (#5), `C3` (#6), `C4` (#7), `U1` (#8), `U2` (#9), `U3` (#10) merged to `main`
-  - Implemented `ExportPanel` (`src/components/ExportPanel.tsx`) wired to `C3` exporters (`Print / Save PDF`, `Download HTML`, `Download JSON` + inline `Inspect JSON` preview, `Download XML`) with crisp empty/error states, local-only privacy badge, and beta pre-check disclaimer
-  - Added Export quick actions to `CommandPaletteModal` in `src/App.tsx` and tests in `tests/ui/export-panel.test.tsx`
-  - Verified live browser flow (`http://127.0.0.1:4173`): empty state, JSON/HTML export triggers, JSON inspector, `1280x712` desktop & `375x812` mobile zero-overflow, and 0 console errors
+  - `T0` (#3) through `U4` (#11) merged to `main`
+  - Fixed real edge-case bugs found during QA sweep:
+    - `src/components/XmlSourceViewer.tsx`: auto-expand `visibleLimit` when jumping to diagnostics beyond line 5,000
+    - `src/components/AppShell.tsx`: WAI-ARIA `tablist` focus tracking (`ArrowLeft`/`ArrowRight`/`Home`/`End`)
+    - `src/core/validator.ts`: reject non-positive `BaseQuantity` (`BT-149 <= 0`) with `BR-PRICE-BASE`
+    - `src/main.tsx`: removed lazy `ibm-plex-mono/500.css` import so all active weights load eagerly with 0 console resource errors
+  - Extended `tests/zero-backend.test.ts` with flat UI craft assertions (no gradients, glassmorphism, or emojis)
+  - Added `tests/qa/qa-sweep.test.ts` covering custom namespaces, empty tags, Unicode/currencies, 250-line scale, XXE/Billion Laughs payloads, and XSS escaping
+  - Verified live `375x812` browser QA across all 3 tabs, XSS+Unicode payload, keyboard navigation, Web Worker mode, and 0 console errors
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 41/41 passed across 12 files, build 528ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/U4`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `Q1`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 46/46 passed across 13 files, build 486ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/Q1`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `Q2`.

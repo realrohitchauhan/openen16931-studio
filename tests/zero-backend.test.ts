@@ -21,7 +21,7 @@ function walkFiles(dir: string): string[] {
   return files;
 }
 
-describe('Zero-backend and safety static invariants', () => {
+describe('Zero-backend, safety, and flat UI static invariants', () => {
   it('forbids network APIs and innerHTML across src/', () => {
     const files = walkFiles(SRC_DIR);
     expect(files.length).toBeGreaterThan(0);
@@ -41,6 +41,25 @@ describe('Zero-backend and safety static invariants', () => {
       const content = fs.readFileSync(file, 'utf8');
       for (const pattern of forbiddenPatterns) {
         expect(content, `${file} matched forbidden pattern ${pattern}`).not.toMatch(pattern);
+      }
+    }
+  });
+
+  it('enforces flat design rules (no gradients, glassmorphism, or emojis) across src/', () => {
+    const files = walkFiles(SRC_DIR);
+    const uiForbiddenPatterns = [
+      /\blinear-gradient\b/i,
+      /\bradial-gradient\b/i,
+      /\bconic-gradient\b/i,
+      /\bbg-gradient-/i,
+      /\bbackdrop-blur\b/i,
+      /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u,
+    ];
+
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const pattern of uiForbiddenPatterns) {
+        expect(content, `${file} violated flat UI craft rule ${pattern}`).not.toMatch(pattern);
       }
     }
   });

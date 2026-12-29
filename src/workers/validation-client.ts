@@ -1,4 +1,5 @@
 import { validateInvoiceXml, type ValidationReport } from '../core/validate-invoice';
+import ValidatorWorker from './validator.worker.ts?worker&inline';
 import type { WorkerValidateRequest, WorkerValidateResponse } from './validator.worker';
 
 export type ValidationExecutionMode = 'worker' | 'main-thread';
@@ -6,6 +7,7 @@ export type ValidationExecutionMode = 'worker' | 'main-thread';
 export interface ValidationExecutionResult {
   report: ValidationReport;
   executedIn: ValidationExecutionMode;
+  fallbackReason?: string;
 }
 
 interface PendingJob {
@@ -26,9 +28,7 @@ export interface CreateValidationClientOptions {
 }
 
 function defaultCreateWorker(): Worker {
-  return new Worker(new URL('./validator.worker.ts', import.meta.url), {
-    type: 'module',
-  });
+  return new ValidatorWorker();
 }
 
 export function createValidationClient(
@@ -39,16 +39,23 @@ export function createValidationClient(
 
   let worker: Worker | null = null;
   let workerUnavailable = options?.createWorker ? false : typeof Worker === 'undefined';
+  let unavailableReason =
+    workerUnavailable ? 'Web Worker API unavailable' : undefined;
   let nextRequestId = 1;
   const pending = new Map<number, PendingJob>();
 
-  const runOnMainThread = (xml: string): ValidationExecutionResult => ({
+  const runOnMainThread = (
+    xml: string,
+    fallbackReason?: string,
+  ): ValidationExecutionResult => ({
     report: validateInvoiceXml(xml),
     executedIn: 'main-thread',
+    ...(fallbackReason ? { fallbackReason } : {}),
   });
 
-  const fallbackAllPending = () => {
+  const fallbackAllPending = (reason: string) => {
     workerUnavailable = true;
+    unavailableReason = reason;
     if (worker) {
       try {
         worker.terminate();
@@ -61,7 +68,7 @@ export function createValidationClient(
       clearTimeout(job.timeoutId);
       pending.delete(id);
       try {
-        job.resolve(runOnMainThread(job.xml));
+        job.resolve(runOnMainThread(job.xml, reason));
       } catch (err) {
         job.reject(err);
       }
@@ -91,21 +98,23 @@ export function createValidationClient(
         if (msg.type === 'result') {
           job.resolve({ report: msg.report, executedIn: 'worker' });
         } else {
-          // Graceful main-thread fallback if worker threw unexpectedly
           try {
-            job.resolve(runOnMainThread(job.xml));
+            job.resolve(runOnMainThread(job.xml, `Worker error: ${msg.error}`));
           } catch (err) {
             job.reject(err);
           }
         }
       };
-      instance.onerror = () => {
-        fallbackAllPending();
+      instance.onerror = (ev: ErrorEvent) => {
+        const detail = ev?.message ? `: ${ev.message}` : '';
+        fallbackAllPending(`Worker load/runtime error${detail}`);
       };
       worker = instance;
       return worker;
-    } catch {
+    } catch (err) {
       workerUnavailable = true;
+      unavailableReason =
+        err instanceof Error ? `Worker init failed: ${err.message}` : 'Worker init failed';
       return null;
     }
   };
@@ -114,7 +123,7 @@ export function createValidationClient(
     validate: (xml: string): Promise<ValidationExecutionResult> => {
       const activeWorker = ensureWorker();
       if (!activeWorker) {
-        return Promise.resolve(runOnMainThread(xml));
+        return Promise.resolve(runOnMainThread(xml, unavailableReason));
       }
 
       const requestId = nextRequestId++;
@@ -125,9 +134,9 @@ export function createValidationClient(
             return;
           }
           pending.delete(requestId);
-          fallbackAllPending();
+          fallbackAllPending('Worker response timeout');
           try {
-            resolve(runOnMainThread(xml));
+            resolve(runOnMainThread(xml, 'Worker response timeout'));
           } catch (err) {
             reject(err);
           }
@@ -141,14 +150,15 @@ export function createValidationClient(
         };
         try {
           activeWorker.postMessage(req);
-        } catch {
+        } catch (err) {
           clearTimeout(timeoutId);
           pending.delete(requestId);
-          fallbackAllPending();
+          const msg = err instanceof Error ? err.message : 'postMessage failed';
+          fallbackAllPending(`Worker postMessage failed: ${msg}`);
           try {
-            resolve(runOnMainThread(xml));
-          } catch (err) {
-            reject(err);
+            resolve(runOnMainThread(xml, `Worker postMessage failed: ${msg}`));
+          } catch (err2) {
+            reject(err2);
           }
         }
       });

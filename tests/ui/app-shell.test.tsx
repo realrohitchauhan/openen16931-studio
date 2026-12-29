@@ -37,7 +37,7 @@ describe('U1 flat UI app shell & accessibility', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /Structured Invoice & XML Source/i }),
+      screen.getByRole('heading', { name: /No Invoice Preview Available/i }),
     ).toBeInTheDocument();
 
     // Re-open and close with Esc

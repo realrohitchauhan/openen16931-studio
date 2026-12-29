@@ -14,8 +14,10 @@ import {
   type DiagnosticFilter,
 } from './components/DiagnosticsPanel';
 import { DropzoneCard } from './components/DropzoneCard';
+import { InvoicePreview } from './components/InvoicePreview';
 import { RamGuardDialog } from './components/RamGuardDialog';
 import { SampleSelector } from './components/SampleSelector';
+import { XmlSourceViewer } from './components/XmlSourceViewer';
 import {
   createValidationClient,
   type ValidationExecutionMode,
@@ -38,6 +40,7 @@ export function App() {
   const [fallbackReason, setFallbackReason] = useState<string | undefined>(undefined);
   const [isValidating, setIsValidating] = useState(false);
   const [selectedLine, setSelectedLine] = useState<number | null>(null);
+  const [selectedDiagnostic, setSelectedDiagnostic] = useState<Diagnostic | null>(null);
   const [diagnosticFilter, setDiagnosticFilter] = useState<DiagnosticFilter>('all');
   const [diagnosticSearch, setDiagnosticSearch] = useState<string>('');
   const [pendingGuard, setPendingGuard] = useState<PendingRamGuard | null>(null);
@@ -67,6 +70,7 @@ export function App() {
       setSourceBytes(byteLength);
       setActiveSampleId(sampleId);
       setSelectedLine(null);
+      setSelectedDiagnostic(null);
       setDiagnosticFilter('all');
       setDiagnosticSearch('');
       setIsValidating(true);
@@ -140,6 +144,7 @@ export function App() {
     setReport(null);
     setFallbackReason(undefined);
     setSelectedLine(null);
+    setSelectedDiagnostic(null);
     setDiagnosticFilter('all');
     setDiagnosticSearch('');
     setIsValidating(false);
@@ -148,9 +153,22 @@ export function App() {
   const handleSelectDiagnostic = useCallback((diagnostic: Diagnostic) => {
     if (diagnostic.location?.line) {
       setSelectedLine(diagnostic.location.line);
+      setSelectedDiagnostic(diagnostic);
       setActiveTab('preview');
     }
   }, []);
+
+  const handleSelectXmlLine = useCallback(
+    (line: number) => {
+      setSelectedLine(line);
+      const match =
+        report?.diagnostics.find((d) => d.location?.line === line && d.severity !== 'pass') ??
+        report?.diagnostics.find((d) => d.location?.line === line) ??
+        null;
+      setSelectedDiagnostic(match);
+    },
+    [report],
+  );
 
   const metrics = useMemo<StudioMetric[]>(() => {
     if (!report) {
@@ -307,16 +325,32 @@ export function App() {
       ) : null}
 
       {activeTab === 'preview' ? (
-        <section className="bg-white border border-[#E2E8F0] rounded-md p-5">
-          <h2 className="text-base font-semibold text-[#0F172A]">
-            Structured Invoice &amp; XML Source
-          </h2>
-          <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
-            {rawXml
-              ? `Loaded ${sourceLabel ?? 'invoice'} (${rawXml.split('\n').length} lines${selectedLine ? `, jumped to line ${selectedLine}` : ''}). Full structured invoice preview and interactive XML source highlighting mount in U3.`
-              : 'No invoice is currently loaded. Select or upload an XML document on the Validate tab to view Seller/Buyer details, line items, VAT breakdown, and annotated XML source.'}
-          </p>
-        </section>
+        <div
+          className={
+            rawXml
+              ? 'grid grid-cols-1 lg:grid-cols-12 gap-4 items-start min-w-0'
+              : 'min-w-0'
+          }
+        >
+          <div className={rawXml ? 'lg:col-span-6 min-w-0' : 'min-w-0'}>
+            <InvoicePreview
+              report={report}
+              onJumpToDiagnostics={() => setActiveTab('diagnostics')}
+            />
+          </div>
+          {rawXml ? (
+            <div className="lg:col-span-6 min-w-0">
+              <XmlSourceViewer
+                rawXml={rawXml}
+                filename={sourceLabel}
+                diagnostics={report?.diagnostics ?? []}
+                selectedLine={selectedLine}
+                selectedDiagnostic={selectedDiagnostic}
+                onSelectLine={handleSelectXmlLine}
+              />
+            </div>
+          ) : null}
+        </div>
       ) : null}
 
       {activeTab === 'export' ? (

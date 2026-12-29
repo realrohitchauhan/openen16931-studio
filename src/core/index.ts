@@ -6,3 +6,5 @@ export * from './extractor';
 export * from './validator';
 export * from './validate-invoice';
 export * from './exporter';
+export * from './samples';
+export * from './ram-guard';

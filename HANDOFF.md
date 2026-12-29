@@ -1,12 +1,13 @@
 # Handoff Log
 
-- **Current ticket & branch:** `C1` on `feat/C1`
+- **Current ticket & branch:** `C2` on `feat/C2`
 - **Completed tickets/steps:**
-  - `T0` merged to `main` via PR #3 (`7a951ae`)
-  - Implemented `src/core/diagnostics.ts` with `[RuleID] — What failed. Expected: X. Fix: Y.` formatter
-  - Implemented `src/core/xml-parser.ts` (pure TS, zero-DOM, Worker-safe XML parser with XXE/DOCTYPE/entity-expansion rejection, namespace resolution, depth/node limits, and 1-indexed line/column spans)
-  - Implemented `src/core/format-detector.ts` supporting UBL 2.1 Invoice/CreditNote and UN/CEFACT CII CrossIndustryInvoice + EN 16931 CustomizationID checks
-  - Added 16 new unit tests in `tests/core/xml-parser.test.ts` and `tests/core/format-detector.test.ts`
+  - `T0` merged via PR #3 (`7a951ae`), `C1` merged via PR #4 (`882c3a8`)
+  - Implemented canonical `NormalizedInvoice` model (`src/core/invoice-model.ts`)
+  - Implemented UBL 2.1 Invoice/CreditNote & UN/CEFACT CII extractor (`src/core/extractor.ts`)
+  - Implemented core EN 16931 business rules, mandatory fields, line/header arithmetic, and VAT rounding checks (`src/core/validator.ts`)
+  - Implemented `validateInvoiceXml` pipeline orchestrator (`src/core/validate-invoice.ts`)
+  - Added 6 validator integration tests (`tests/core/validator.test.ts`)
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 19/19 passed across 4 files, build 428ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/C1`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C2`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 25/25 passed across 5 files, build 445ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/C2`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C3`.

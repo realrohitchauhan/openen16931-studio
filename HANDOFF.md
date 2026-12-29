@@ -1,11 +1,12 @@
 # Handoff Log
 
-- **Current ticket & branch:** `T0` on `feat/T0`
+- **Current ticket & branch:** `C1` on `feat/C1`
 - **Completed tickets/steps:**
-  - Branched `feat/T0` from `origin/main` (`7049f1a`)
-  - Configured Vite 8 + React 19 + strict TypeScript (~5.9.3) + Tailwind v4 + ESLint + Vitest
-  - Added `.github/workflows/verify.yml` matching required check `Verify (typecheck, lint, test, build)`
-  - Added baseline UI shell (`src/App.tsx`), zero-backend & zero-innerHTML guards (`eslint.config.js`, `tests/zero-backend.test.ts`), and UI smoke test (`tests/smoke.test.tsx`)
+  - `T0` merged to `main` via PR #3 (`7a951ae`)
+  - Implemented `src/core/diagnostics.ts` with `[RuleID] — What failed. Expected: X. Fix: Y.` formatter
+  - Implemented `src/core/xml-parser.ts` (pure TS, zero-DOM, Worker-safe XML parser with XXE/DOCTYPE/entity-expansion rejection, namespace resolution, depth/node limits, and 1-indexed line/column spans)
+  - Implemented `src/core/format-detector.ts` supporting UBL 2.1 Invoice/CreditNote and UN/CEFACT CII CrossIndustryInvoice + EN 16931 CustomizationID checks
+  - Added 16 new unit tests in `tests/core/xml-parser.test.ts` and `tests/core/format-detector.test.ts`
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 3/3 passed, build 492ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/T0`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C1`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 19/19 passed across 4 files, build 428ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/C1`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C2`.

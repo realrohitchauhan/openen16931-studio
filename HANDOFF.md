@@ -1,12 +1,11 @@
 # Handoff Log
 
-- **Current ticket & branch:** `C4` on `feat/C4`
+- **Current ticket & branch:** `U1` on `feat/U1`
 - **Completed tickets/steps:**
-  - `T0` (#3), `C1` (#4), `C2` (#5), `C3` (#6) merged to `main`
-  - Implemented 3 fictional DEMO XML samples (`src/core/samples.ts`): valid UBL 2.1, valid UN/CEFACT CII, broken VAT/field invoice
-  - Implemented pre-read large-file RAM guard (`src/core/ram-guard.ts`: 2 MiB warn, 15 MiB hard-block before `file.text()`)
-  - Implemented locally bundled Vite Web Worker (`src/workers/validator.worker.ts`) and `createValidationClient` with automatic main-thread fallback (`src/workers/validation-client.ts`)
-  - Added tests in `tests/core/samples-and-guard.test.ts` and `tests/workers/validation-client.test.ts` verifying all 3 XML inputs + XXE rejection
+  - `T0` (#3), `C1` (#4), `C2` (#5), `C3` (#6), `C4` (#7) merged to `main`
+  - Implemented flat-design `AppShell` (`src/components/AppShell.tsx`) with `#0F766E` accent, `#E2E8F0` borders, `tabular-nums` summary metrics, ARIA `banner`/`main`/`contentinfo`/`tablist`/`tab`/`tabpanel`, and `375px` mobile-safe layout
+  - Implemented accessible `CommandPaletteModal` (`src/components/CommandPaletteModal.tsx`) with `Ctrl+K` / `Cmd+K` toggle, arrow-key navigation, and `Esc` close
+  - Verified live rendered UI in browser at `1280x800` and `375x812`: 0 console errors, 0 horizontal overflow (`maxRight: 375` across 62 elements), and working Command Palette tab switch
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 32/32 passed across 8 files, build 416ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/C4`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `U1`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 34/34 passed across 9 files, build 427ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/U1`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `U2`.

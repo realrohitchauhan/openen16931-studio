@@ -6,8 +6,8 @@
 | `C1` | Safe browser-local XML parser & format detector (UBL 2.1 / CII, XXE/DOCTYPE reject) | `feat/C1` | #4 | Done |
 | `C2` | Core EN 16931 business rules, mandatory fields, arithmetic & VAT rounding validation | `feat/C2` | #5 | Done |
 | `C3` | Client-side export engine (escaped HTML/PDF view, normalized JSON summary, XML download) | `feat/C3` | #6 | Done |
-| `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | Opening | In Review |
-| `U1` | Flat UI app shell (`#0F766E`, `#E2E8F0`, `tabular-nums`, `375px` mobile, `Esc`/`Ctrl+K`, ARIA) | `feat/U1` | - | Todo |
+| `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | #7 | Done |
+| `U1` | Flat UI app shell (`#0F766E`, `#E2E8F0`, `tabular-nums`, `375px` mobile, `Esc`/`Ctrl+K`, ARIA) | `feat/U1` | Opening | In Review |
 | `U2` | Dropzone, sample selector, live worker workbench, RAM guard modal, filterable diagnostics | `feat/U2` | - | Todo |
 | `U3` | Structured invoice preview + side-by-side/stacked XML viewer with diagnostic jump/highlight | `feat/U3` | - | Todo |
 | `U4` | Export panel wired to C3, empty/error states, privacy badge, beta pre-check disclaimer | `feat/U4` | - | Todo |

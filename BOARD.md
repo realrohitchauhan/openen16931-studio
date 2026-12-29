@@ -5,8 +5,8 @@
 | `T0` | Scaffold Vite + React + TS, ESLint, Vitest, CI, zero-backend guard, baseline UI | `feat/T0` | #3 | Done |
 | `C1` | Safe browser-local XML parser & format detector (UBL 2.1 / CII, XXE/DOCTYPE reject) | `feat/C1` | #4 | Done |
 | `C2` | Core EN 16931 business rules, mandatory fields, arithmetic & VAT rounding validation | `feat/C2` | #5 | Done |
-| `C3` | Client-side export engine (escaped HTML/PDF view, normalized JSON summary, XML download) | `feat/C3` | Opening | In Review |
-| `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | - | Todo |
+| `C3` | Client-side export engine (escaped HTML/PDF view, normalized JSON summary, XML download) | `feat/C3` | #6 | Done |
+| `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | Opening | In Review |
 | `U1` | Flat UI app shell (`#0F766E`, `#E2E8F0`, `tabular-nums`, `375px` mobile, `Esc`/`Ctrl+K`, ARIA) | `feat/U1` | - | Todo |
 | `U2` | Dropzone, sample selector, live worker workbench, RAM guard modal, filterable diagnostics | `feat/U2` | - | Todo |
 | `U3` | Structured invoice preview + side-by-side/stacked XML viewer with diagnostic jump/highlight | `feat/U3` | - | Todo |

@@ -1,11 +1,12 @@
 # Handoff Log
 
-- **Current ticket & branch:** `C3` on `feat/C3`
+- **Current ticket & branch:** `C4` on `feat/C4`
 - **Completed tickets/steps:**
-  - `T0` merged (#3), `C1` merged (#4), `C2` merged (#5)
-  - Implemented `src/core/exporter.ts`: strict HTML-escaped printable HTML/PDF view with CSP lock & zero `innerHTML`, normalized JSON summary builder, sanitized XML/HTML/JSON download payloads, and Blob/iframe print trigger
-  - Exported `C3` functions via `src/core/index.ts`
-  - Added XSS & payload tests in `tests/core/exporter.test.ts`
+  - `T0` (#3), `C1` (#4), `C2` (#5), `C3` (#6) merged to `main`
+  - Implemented 3 fictional DEMO XML samples (`src/core/samples.ts`): valid UBL 2.1, valid UN/CEFACT CII, broken VAT/field invoice
+  - Implemented pre-read large-file RAM guard (`src/core/ram-guard.ts`: 2 MiB warn, 15 MiB hard-block before `file.text()`)
+  - Implemented locally bundled Vite Web Worker (`src/workers/validator.worker.ts`) and `createValidationClient` with automatic main-thread fallback (`src/workers/validation-client.ts`)
+  - Added tests in `tests/core/samples-and-guard.test.ts` and `tests/workers/validation-client.test.ts` verifying all 3 XML inputs + XXE rejection
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 28/28 passed across 6 files, build 496ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/C3`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C4`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 32/32 passed across 8 files, build 416ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/C4`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `U1`.

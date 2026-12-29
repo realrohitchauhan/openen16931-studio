@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  buildJsonDownloadPayload,
+  buildXmlDownloadPayload,
   DEMO_SAMPLES,
+  downloadExportPayload,
+  printInvoiceReport,
   readFileWithRamGuard,
   type DemoSample,
   type Diagnostic,
@@ -14,6 +18,7 @@ import {
   type DiagnosticFilter,
 } from './components/DiagnosticsPanel';
 import { DropzoneCard } from './components/DropzoneCard';
+import { ExportPanel } from './components/ExportPanel';
 import { InvoicePreview } from './components/InvoicePreview';
 import { RamGuardDialog } from './components/RamGuardDialog';
 import { SampleSelector } from './components/SampleSelector';
@@ -269,6 +274,41 @@ export function App() {
     }));
     return [
       ...sampleCommands,
+      ...(report && rawXml
+        ? [
+            ...(report.invoice
+              ? [
+                  {
+                    id: 'export-print-pdf',
+                    label: 'Print / Save Invoice PDF',
+                    description: 'Open strictly escaped print sheet for PDF export',
+                    group: 'Actions' as const,
+                    onSelect: () => {
+                      printInvoiceReport(report);
+                    },
+                  },
+                ]
+              : []),
+            {
+              id: 'export-json',
+              label: 'Download Normalized JSON Summary',
+              description: 'Save validated EN 16931 summary & diagnostics as JSON',
+              group: 'Actions' as const,
+              onSelect: () => {
+                downloadExportPayload(buildJsonDownloadPayload(report));
+              },
+            },
+            {
+              id: 'export-xml',
+              label: 'Download Source XML',
+              description: 'Save the loaded XML document locally',
+              group: 'Actions' as const,
+              onSelect: () => {
+                downloadExportPayload(buildXmlDownloadPayload(rawXml, report));
+              },
+            },
+          ]
+        : []),
       ...(sourceLabel
         ? [
             {
@@ -281,7 +321,7 @@ export function App() {
           ]
         : []),
     ];
-  }, [handleClear, handleSelectSample, sourceLabel]);
+  }, [handleClear, handleSelectSample, rawXml, report, sourceLabel]);
 
   return (
     <AppShell
@@ -354,16 +394,11 @@ export function App() {
       ) : null}
 
       {activeTab === 'export' ? (
-        <section className="bg-white border border-[#E2E8F0] rounded-md p-5">
-          <h2 className="text-base font-semibold text-[#0F172A]">
-            Client-Side Exports
-          </h2>
-          <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
-            {report
-              ? `Ready to export ${sourceLabel ?? 'invoice'}. Full export controls mount in U4.`
-              : 'Load an XML invoice to generate an HTML/PDF printable sheet, normalized JSON summary, or clean XML download directly in browser memory.'}
-          </p>
-        </section>
+        <ExportPanel
+          report={report}
+          rawXml={rawXml}
+          onJumpToDiagnostics={() => setActiveTab('diagnostics')}
+        />
       ) : null}
 
       {pendingGuard ? (

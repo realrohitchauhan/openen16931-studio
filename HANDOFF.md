@@ -1,13 +1,11 @@
 # Handoff Log
 
-- **Current ticket & branch:** `C2` on `feat/C2`
+- **Current ticket & branch:** `C3` on `feat/C3`
 - **Completed tickets/steps:**
-  - `T0` merged via PR #3 (`7a951ae`), `C1` merged via PR #4 (`882c3a8`)
-  - Implemented canonical `NormalizedInvoice` model (`src/core/invoice-model.ts`)
-  - Implemented UBL 2.1 Invoice/CreditNote & UN/CEFACT CII extractor (`src/core/extractor.ts`)
-  - Implemented core EN 16931 business rules, mandatory fields, line/header arithmetic, and VAT rounding checks (`src/core/validator.ts`)
-  - Implemented `validateInvoiceXml` pipeline orchestrator (`src/core/validate-invoice.ts`)
-  - Added 6 validator integration tests (`tests/core/validator.test.ts`)
+  - `T0` merged (#3), `C1` merged (#4), `C2` merged (#5)
+  - Implemented `src/core/exporter.ts`: strict HTML-escaped printable HTML/PDF view with CSP lock & zero `innerHTML`, normalized JSON summary builder, sanitized XML/HTML/JSON download payloads, and Blob/iframe print trigger
+  - Exported `C3` functions via `src/core/index.ts`
+  - Added XSS & payload tests in `tests/core/exporter.test.ts`
 - **Failed attempts / blockers:** None
-- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 25/25 passed across 5 files, build 445ms); `rg` zero-backend/zero-innerHTML check clean.
-- **Exact next step/command:** Commit, push `feat/C2`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C3`.
+- **Last verified command + result:** `npm run verify` exited 0 (typecheck 0, lint 0, test 28/28 passed across 6 files, build 496ms); `rg` zero-backend/zero-innerHTML check clean.
+- **Exact next step/command:** Commit, push `feat/C3`, open PR to `main`, wait for CI, squash-and-merge, pull `main`, and start `C4`.

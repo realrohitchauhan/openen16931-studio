@@ -603,6 +603,21 @@ export function validateNormalizedInvoice(invoice: NormalizedInvoice): Diagnosti
       );
     }
 
+    if (line.priceBaseQuantity !== null && line.priceBaseQuantity <= 0) {
+      allLineCalcsPass = false;
+      diagnostics.push(
+        createDiagnostic({
+          id: 'BR-PRICE-BASE',
+          severity: 'fail',
+          category: 'business-rule',
+          whatFailed: `Invoice line ${lineLabel} has non-positive price base quantity (${line.priceBaseQuantity})`,
+          expected: 'Positive BaseQuantity (BT-149) > 0',
+          fix: `Set BaseQuantity on line ${lineLabel} to a positive number such as 1`,
+          location: lineLoc,
+        }),
+      );
+    }
+
     // Line net arithmetic check: qty * (price / baseQty) - lineAllowances + lineCharges
     if (
       line.quantity !== null &&

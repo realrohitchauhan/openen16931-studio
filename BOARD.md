@@ -1,0 +1,15 @@
+# OpenEN16931 Studio — Execution Board
+
+| Ticket | Scope | Branch | PR | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `T0` | Scaffold Vite + React + TS, ESLint, Vitest, CI, zero-backend guard, baseline UI | `feat/T0` | Opening | In Review |
+| `C1` | Safe browser-local XML parser & format detector (UBL 2.1 / CII, XXE/DOCTYPE reject) | `feat/C1` | - | Todo |
+| `C2` | Core EN 16931 business rules, mandatory fields, arithmetic & VAT rounding validation | `feat/C2` | - | Todo |
+| `C3` | Client-side export engine (escaped HTML/PDF view, normalized JSON summary, XML download) | `feat/C3` | - | Todo |
+| `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | - | Todo |
+| `U1` | Flat UI app shell (`#0F766E`, `#E2E8F0`, `tabular-nums`, `375px` mobile, `Esc`/`Ctrl+K`, ARIA) | `feat/U1` | - | Todo |
+| `U2` | Dropzone, sample selector, live worker workbench, RAM guard modal, filterable diagnostics | `feat/U2` | - | Todo |
+| `U3` | Structured invoice preview + side-by-side/stacked XML viewer with diagnostic jump/highlight | `feat/U3` | - | Todo |
+| `U4` | Export panel wired to C3, empty/error states, privacy badge, beta pre-check disclaimer | `feat/U4` | - | Todo |
+| `Q1` | QA sweep: edge-case XML, XSS/XXE payloads, mobile `375px` & accessibility verification | `feat/Q1` | - | Todo |
+| `Q2` | Production `README.md`, zero dead links/placeholders, mark all tickets Done | `feat/Q2` | - | Todo |

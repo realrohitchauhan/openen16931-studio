@@ -3,8 +3,8 @@
 | Ticket | Scope | Branch | PR | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | `T0` | Scaffold Vite + React + TS, ESLint, Vitest, CI, zero-backend guard, baseline UI | `feat/T0` | #3 | Done |
-| `C1` | Safe browser-local XML parser & format detector (UBL 2.1 / CII, XXE/DOCTYPE reject) | `feat/C1` | Opening | In Review |
-| `C2` | Core EN 16931 business rules, mandatory fields, arithmetic & VAT rounding validation | `feat/C2` | - | Todo |
+| `C1` | Safe browser-local XML parser & format detector (UBL 2.1 / CII, XXE/DOCTYPE reject) | `feat/C1` | #4 | Done |
+| `C2` | Core EN 16931 business rules, mandatory fields, arithmetic & VAT rounding validation | `feat/C2` | Opening | In Review |
 | `C3` | Client-side export engine (escaped HTML/PDF view, normalized JSON summary, XML download) | `feat/C3` | - | Todo |
 | `C4` | Fictional DEMO samples, large-file RAM guard, locally bundled Vite Web Worker + fallback | `feat/C4` | - | Todo |
 | `U1` | Flat UI app shell (`#0F766E`, `#E2E8F0`, `tabular-nums`, `375px` mobile, `Esc`/`Ctrl+K`, ARIA) | `feat/U1` | - | Todo |

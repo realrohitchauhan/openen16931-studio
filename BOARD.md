@@ -11,5 +11,5 @@
 | `U2` | Dropzone, sample selector, live worker workbench, RAM guard modal, filterable diagnostics | `feat/U2` | #9 | Done |
 | `U3` | Structured invoice preview + side-by-side/stacked XML viewer with diagnostic jump/highlight | `feat/U3` | #10 | Done |
 | `U4` | Export panel wired to C3, empty/error states, privacy badge, beta pre-check disclaimer | `feat/U4` | #11 | Done |
-| `Q1` | QA sweep: edge-case XML, XSS/XXE payloads, mobile `375px` & accessibility verification | `feat/Q1` | Opening | In Review |
-| `Q2` | Production `README.md`, zero dead links/placeholders, mark all tickets Done | `feat/Q2` | - | Todo |
+| `Q1` | QA sweep: edge-case XML, XSS/XXE payloads, mobile `375px` & accessibility verification | `feat/Q1` | #12 | Done |
+| `Q2` | Production `README.md`, zero dead links/placeholders, mark all tickets Done | `feat/Q2` | #13 | Done |
